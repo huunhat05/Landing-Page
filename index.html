@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Snaf — Chụp món ăn, biết ngay calo</title>
+  <meta name="description" content="Snaf: chụp ảnh món ăn, AI tính calo, đạm, béo, bột và chấm điểm bữa ăn. Theo dõi mục tiêu mỗi ngày ngay trên trình duyệt, không cần cài đặt.">
+  <meta name="theme-color" content="#F4F2F8">
+  <meta property="og:title" content="Snaf — Chụp món ăn, biết ngay calo">
+  <meta property="og:description" content="Chụp ảnh món ăn, AI tính calo và các chất, theo dõi mục tiêu mỗi ngày.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua tới nội dung</a>
+
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="brand" href="#" aria-label="Snaf — về đầu trang">
+        <img src="assets/logo.png" alt="" width="36" height="36">
+        <span>Snaf</span>
+      </a>
+      <nav class="top__nav" aria-label="Mục chính">
+        <a href="#cach-dung">Cách dùng</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+      </nav>
+      <a class="btn btn--sm" href="https://snaf-webapp.pages.dev/">Dùng webapp</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="pill"><span class="spark" aria-hidden="true">✦</span> Dinh dưỡng bằng một tấm ảnh</p>
+          <h1>Chụp món ăn.<br><em>Biết ngay</em> mình vừa nạp gì.</h1>
+          <p class="lead">Snaf nhìn ảnh bữa ăn rồi tính calo, đạm, béo, bột và chấm điểm cho bạn. Không cần cân đo, không cần tra bảng.</p>
+          <div class="hero__cta" id="hero-cta">
+            <a class="btn btn--lg" href="https://snaf-webapp.pages.dev/">
+              Dùng webapp
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <p class="hint">Mở thẳng trên trình duyệt điện thoại hoặc máy tính. Miễn phí để bắt đầu.</p>
+          </div>
+        </div>
+
+        <!-- Demo khung camera -->
+        <div class="demo" aria-label="Ví dụ: Snaf phân tích một món ăn">
+          <div class="chips" role="tablist" aria-label="Chọn món để xem ví dụ">
+            <button role="tab" class="chip" data-dish="pho" aria-selected="true">Phở bò</button>
+            <button role="tab" class="chip" data-dish="comtam" aria-selected="false">Cơm tấm</button>
+            <button role="tab" class="chip" data-dish="banhmi" aria-selected="false">Bánh mì</button>
+          </div>
+
+          <div class="phone">
+            <div class="viewfinder" id="viewfinder">
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+
+              <!-- Phở -->
+              <svg class="dish is-on" data-dish="pho" viewBox="0 0 200 200" aria-hidden="true">
+                <circle cx="100" cy="100" r="86" fill="#fff"/>
+                <circle cx="100" cy="100" r="86" fill="none" stroke="#C9D6F2" stroke-width="6" stroke-dasharray="4 6"/>
+                <circle cx="100" cy="100" r="70" fill="#E8B36A"/>
+                <circle cx="100" cy="100" r="70" fill="url(#broth)"/>
+                <g fill="none" stroke="#FBF3DF" stroke-width="5" stroke-linecap="round">
+                  <path d="M52 92c14-8 26 8 40 0s26 8 40 0 20 6 24 2"/>
+                  <path d="M48 110c14-8 26 8 40 0s26 8 40 0 22 6 28 2"/>
+                  <path d="M58 126c12-7 24 7 36 0s24 7 36 0 14 4 18 2"/>
+                </g>
+                <g fill="#B5654A" stroke="#8E4632" stroke-width="1.5">
+                  <path d="M70 66c10-8 30-6 34 4-6 8-28 8-34-4z"/>
+                  <path d="M104 62c12-6 30 0 32 10-8 6-28 4-32-10z"/>
+                  <path d="M120 128c10-6 28-2 28 8-8 6-26 4-28-8z"/>
+                </g>
+                <g fill="#6BBF59"><circle cx="86" cy="84" r="4"/><circle cx="118" cy="96" r="4"/><circle cx="96" cy="118" r="4"/><circle cx="74" cy="104" r="3.5"/><circle cx="132" cy="114" r="3.5"/></g>
+                <g fill="#3E9B4F"><ellipse cx="62" cy="134" rx="9" ry="5" transform="rotate(-30 62 134)"/><ellipse cx="72" cy="140" rx="8" ry="4.5" transform="rotate(20 72 140)"/></g>
+                <circle cx="146" cy="78" r="8" fill="#F4E36B" stroke="#D9C440" stroke-width="2"/>
+                <defs><radialGradient id="broth"><stop offset="0" stop-color="#F2C98A"/><stop offset="1" stop-color="#D99A4E" stop-opacity=".6"/></radialGradient></defs>
+              </svg>
+
+              <!-- Cơm tấm -->
+              <svg class="dish" data-dish="comtam" viewBox="0 0 200 200" aria-hidden="true">
+                <ellipse cx="100" cy="100" rx="90" ry="84" fill="#fff"/>
+                <ellipse cx="100" cy="100" rx="90" ry="84" fill="none" stroke="#C9D6F2" stroke-width="5"/>
+                <ellipse cx="78" cy="112" rx="44" ry="40" fill="#FBF7EE"/>
+                <g fill="#EDE3CC"><circle cx="64" cy="98" r="2"/><circle cx="80" cy="92" r="2"/><circle cx="92" cy="106" r="2"/><circle cx="70" cy="120" r="2"/><circle cx="86" cy="130" r="2"/><circle cx="58" cy="114" r="2"/><circle cx="98" cy="122" r="2"/><circle cx="74" cy="106" r="2"/></g>
+                <path d="M106 52c22-8 52 0 58 20 4 16-10 30-30 32-24 2-42-6-44-22-1-14 6-26 16-30z" fill="#A85A2E"/>
+                <g stroke="#7A3A18" stroke-width="3" stroke-linecap="round"><path d="M110 64l40 20"/><path d="M106 76l40 20"/><path d="M118 56l38 18"/></g>
+                <path d="M118 120c14-10 40-8 46 6s-6 30-24 30-30-10-28-20c1-6 2-12 6-16z" fill="#fff" stroke="#EFE8DA" stroke-width="2"/>
+                <circle cx="140" cy="134" r="11" fill="#F6B83C"/>
+                <g fill="#7CC36A"><circle cx="46" cy="70" r="9"/><circle cx="60" cy="60" r="9"/></g>
+                <g fill="#9ED98C"><circle cx="46" cy="70" r="5"/><circle cx="60" cy="60" r="5"/></g>
+                <g fill="#E8574A"><path d="M84 158a12 12 0 0 1 24 0z"/></g>
+              </svg>
+
+              <!-- Bánh mì -->
+              <svg class="dish" data-dish="banhmi" viewBox="0 0 200 200" aria-hidden="true">
+                <ellipse cx="100" cy="104" rx="88" ry="70" fill="#fff"/>
+                <g transform="rotate(-28 100 100)">
+                  <rect x="22" y="72" width="156" height="56" rx="28" fill="#DE9A4F"/>
+                  <rect x="22" y="72" width="156" height="56" rx="28" fill="url(#crust)"/>
+                  <path d="M36 98c20-6 40 6 60 0s40 6 60 0 14 2 16 1" stroke="#F3D2A2" stroke-width="10" stroke-linecap="round" fill="none"/>
+                  <path d="M40 100c18-4 36 6 56 0s38 6 58 0" stroke="#C24B3A" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <path d="M42 106c18-4 36 6 56 0s38 6 58 0" stroke="#F0B9A6" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <g fill="#3E9B4F"><ellipse cx="70" cy="94" rx="7" ry="4"/><ellipse cx="110" cy="92" rx="7" ry="4"/><ellipse cx="146" cy="96" rx="6" ry="3.5"/></g>
+                  <g fill="#F5A04A"><rect x="86" y="96" width="14" height="4" rx="2"/><rect x="124" y="98" width="14" height="4" rx="2"/></g>
+                  <g stroke="#B9722E" stroke-width="3" stroke-linecap="round"><path d="M56 78l8 6"/><path d="M96 76l8 6"/><path d="M136 78l8 6"/></g>
+                </g>
+                <defs><linearGradient id="crust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0BC78" stop-opacity=".7"/><stop offset="1" stop-color="#B9722E" stop-opacity=".5"/></linearGradient></defs>
+              </svg>
+
+              <span class="scan" aria-hidden="true"></span>
+              <span class="flash" aria-hidden="true"></span>
+            </div>
+
+            <!-- Phiếu dinh dưỡng -->
+            <div class="receipt-shadow">
+              <div class="receipt" id="receipt" aria-live="polite">
+                <div class="receipt__head">
+                  <div>
+                    <p class="receipt__label">Snaf nhận ra</p>
+                    <p class="receipt__name" id="r-name">Phở bò tái</p>
+                  </div>
+                  <div class="score" aria-label="Điểm bữa ăn">
+                    <span id="r-score">8.0</span><small>/10</small>
+                  </div>
+                </div>
+                <p class="kcal"><span id="r-kcal">480</span> <small>kcal</small></p>
+                <ul class="macros">
+                  <li><span>Đạm</span><b id="r-p">28g</b><i><em class="bar bar--p" id="b-p"></em></i></li>
+                  <li><span>Béo</span><b id="r-f">12g</b><i><em class="bar bar--f" id="b-f"></em></i></li>
+                  <li><span>Bột</span><b id="r-c">62g</b><i><em class="bar bar--c" id="b-c"></em></i></li>
+                </ul>
+                <p class="verdict" id="r-note">Cân bằng, hơi nhiều muối từ nước dùng.</p>
+              </div>
+            </div>
+          </div>
+          <p class="demo__note">Số liệu minh họa. Kết quả thật tính từ chính ảnh bạn chụp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÁCH DÙNG -->
+    <section class="section" id="cach-dung">
+      <div class="wrap">
+        <p class="eyebrow">Cách dùng</p>
+        <h2>Ba bước, chưa tới một phút mỗi bữa</h2>
+        <ol class="steps">
+          <li class="card">
+            <span class="step-n">1</span>
+            <h3>Chụp hoặc chọn ảnh</h3>
+            <p>Chụp ngay trên bàn ăn, hoặc lấy ảnh có sẵn trong máy.</p>
+          </li>
+          <li class="card">
+            <span class="step-n">2</span>
+            <h3>AI đọc món ăn</h3>
+            <p>Snaf ước tính calo, đạm, béo, bột và chấm điểm bữa ăn theo mục tiêu của bạn.</p>
+          </li>
+          <li class="card">
+            <span class="step-n">3</span>
+            <h3>Theo dõi trong ngày</h3>
+            <p>Bữa ăn vào nhật ký, vòng mục tiêu cập nhật, bạn biết mình còn thiếu gì.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TÍNH NĂNG -->
+    <section class="section section--tint" id="tinh-nang">
+      <div class="wrap">
+        <p class="eyebrow">Tính năng</p>
+        <h2>Mọi thứ cho một ngày ăn uống có ý thức</h2>
+
+        <div class="bento">
+          <article class="card feat feat--goal">
+            <h3>Mục tiêu riêng cho bạn</h3>
+            <p>Nhập chiều cao, cân nặng và mục tiêu. Snaf tính sẵn lượng calo, đạm, béo, bột mỗi ngày.</p>
+            <div class="ring" role="img" aria-label="Ví dụ: đã ăn 1.240 trên 1.850 kcal">
+              <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring__track"/><circle cx="60" cy="60" r="50" class="ring__fill" pathLength="100"/></svg>
+              <div class="ring__txt"><b>1.240</b><span>/ 1.850 kcal</span></div>
+            </div>
+          </article>
+
+          <article class="card feat feat--suggest">
+            <h3>Gợi ý món còn thiếu</h3>
+            <p>Thiếu đạm hay dư bột? Snaf gợi ý món ăn tiếp theo để cân lại cả ngày.</p>
+            <div class="suggest">
+              <p class="suggest__gap">Hôm nay còn thiếu <b>32g đạm</b></p>
+              <ul>
+                <li>Ức gà luộc <span>+31g</span></li>
+                <li>Đậu hũ sốt cà <span>+14g</span></li>
+                <li>Sữa chua Hy Lạp <span>+10g</span></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card feat feat--coach">
+            <h3>AI Coach</h3>
+            <p>Hỏi bất cứ gì về ăn uống, Coach trả lời dựa trên nhật ký của chính bạn.</p>
+            <div class="chat">
+              <p class="bubble bubble--me">Tối nay đi ăn lẩu thì nên chọn gì?</p>
+              <p class="bubble bubble--ai">Hôm nay bạn đã đủ bột rồi. Ưu tiên rau, nấm, cá và thịt nạc, hạn chế mì và nước chấm nhé.</p>
+            </div>
+          </article>
+
+          <article class="card feat feat--streak">
+            <h3>Chuỗi ngày & huy hiệu</h3>
+            <p>Ghi đều mỗi ngày để giữ chuỗi, làm nhiệm vụ và mở khóa huy hiệu.</p>
+            <div class="streak" role="img" aria-label="Ví dụ: chuỗi 5 ngày liên tiếp">
+              <span class="d on">T2</span><span class="d on">T3</span><span class="d on">T4</span><span class="d on">T5</span><span class="d on today">T6</span><span class="d">T7</span><span class="d">CN</span>
+            </div>
+          </article>
+
+          <article class="card feat feat--log">
+            <h3>Nhật ký & cân nặng</h3>
+            <p>Xem lại từng ngày, tổng quan theo tháng và ghi cân nặng để thấy mình đang đi đúng hướng.</p>
+            <div class="spark-chart" aria-hidden="true">
+              <svg viewBox="0 0 220 60" preserveAspectRatio="none"><path d="M0 18 L30 20 L60 26 L90 24 L120 32 L150 36 L180 40 L220 46" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BẢNG GIÁ -->
+    <section class="section" id="bang-gia">
+      <div class="wrap">
+        <p class="eyebrow">Bảng giá</p>
+        <h2>Bắt đầu miễn phí, lên Pro khi cần</h2>
+
+        <div class="cycle" role="radiogroup" aria-label="Chu kỳ thanh toán Pro">
+          <button role="radio" aria-checked="true" data-cycle="month">Theo tháng</button>
+          <button role="radio" aria-checked="false" data-cycle="year">Theo năm <span class="save">−32%</span></button>
+        </div>
+
+        <div class="plans">
+          <article class="card plan">
+            <h3>Free</h3>
+            <p class="price">0đ</p>
+            <p class="price-sub">Dùng mãi mãi</p>
+            <ul class="ticks">
+              <li>3 lần chụp ảnh AI mỗi ngày</li>
+              <li>1 lượt gợi ý món mỗi ngày</li>
+              <li>5 câu hỏi AI Coach mỗi ngày</li>
+              <li>Xem nhật ký 30 ngày gần nhất</li>
+            </ul>
+            <a class="btn btn--ghost" href="https://snaf-webapp.pages.dev/">Dùng webapp</a>
+          </article>
+
+          <article class="card plan plan--pro">
+            <h3>Pro <span class="badge">PRO</span></h3>
+            <p class="price"><span id="price">69.000đ</span></p>
+            <p class="price-sub" id="price-sub">mỗi tháng</p>
+            <ul class="ticks">
+              <li>30 lần chụp ảnh AI mỗi ngày</li>
+              <li>20 lượt gợi ý món mỗi ngày</li>
+              <li>20 câu hỏi AI Coach mỗi ngày</li>
+              <li>Xem toàn bộ nhật ký, không giới hạn</li>
+            </ul>
+            <a class="btn" href="https://snaf-webapp.pages.dev/">Dùng webapp</a>
+            <p class="fine">Nâng cấp trong webapp, thanh toán bằng QR chuyển khoản. Không tự gia hạn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HỎI ĐÁP -->
+    <section class="section section--tint" id="hoi-dap">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow">Hỏi đáp</p>
+        <h2>Câu hỏi thường gặp</h2>
+        <div class="faq">
+          <details>
+            <summary>Có cần cài app không?</summary>
+            <p>Không. Snaf chạy trên trình duyệt, mở bằng điện thoại hay máy tính đều được. Trên điện thoại, bạn có thể thêm vào màn hình chính để mở nhanh như một app.</p>
+          </details>
+          <details>
+            <summary>Số calo AI tính có chính xác không?</summary>
+            <p>Đây là ước tính từ ảnh, đủ tốt để theo dõi xu hướng ăn uống mỗi ngày. Ảnh chụp rõ, thấy trọn món thì kết quả càng sát.</p>
+          </details>
+          <details>
+            <summary>Huỷ gói Pro thế nào?</summary>
+            <p>Thanh toán chuyển khoản không tự gia hạn. Hết hạn, tài khoản tự về Free, bạn không cần làm gì thêm.</p>
+          </details>
+          <details>
+            <summary>Hết Pro thì dữ liệu có mất không?</summary>
+            <p>Không. Toàn bộ nhật ký vẫn được giữ, gói Free xem được 30 ngày gần nhất. Nâng cấp lại là xem được hết.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA CUỐI -->
+    <section class="final">
+      <div class="wrap final__box">
+        <img src="assets/logo-mark-white.png" alt="" width="64" height="68">
+        <h2>Bữa tiếp theo, thử chụp một tấm.</h2>
+        <a class="btn btn--lg btn--light" href="https://snaf-webapp.pages.dev/">Dùng webapp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <span class="brand brand--sm"><img src="assets/logo.png" alt="" width="24" height="24"> Snaf</span>
+      <span>© 2026 Snaf. Theo dõi dinh dưỡng bằng ảnh.</span>
+    </div>
+  </footer>
+
+  <!-- Thanh CTA dính đáy (mobile) -->
+  <div class="dock" id="dock" aria-hidden="true">
+    <a class="btn btn--lg" href="https://snaf-webapp.pages.dev/" tabindex="-1">Dùng webapp</a>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
