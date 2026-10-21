@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chính sách bảo mật — Snaf</title>
+  <meta name="description" content="Snaf thu thập, sử dụng và bảo vệ dữ liệu của bạn như thế nào.">
+  <meta name="theme-color" content="#E8E4EF">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // Áp giao diện đã chọn trước khi vẽ trang; mặc định sáng
+    try { if (localStorage.getItem('snaf-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Bỏ qua tới nội dung</a>
+  <header class="top">
+    <div class="wrap top__row">
+      <a class="brand" href="index.html" aria-label="Snaf — về trang chủ">
+        <img src="assets/logo.png" alt="" width="36" height="36">
+        <span>Snaf</span>
+      </a>
+      <div class="top__actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="btn btn--sm" href="https://snaf-webapp.pages.dev/">Dùng webapp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="wrap wrap--narrow">
+      <a class="legal__back" href="index.html">← Về trang chủ</a>
+      <p class="eyebrow">Pháp lý</p>
+      <h1>Chính sách bảo mật</h1>
+      <p class="legal__date">Cập nhật lần cuối: 20/10/2026</p>
+
+      <article class="card legal__body">
+        <p>Chính sách này giải thích Snaf thu thập những dữ liệu gì khi bạn dùng webapp và ứng dụng Snaf, dùng chúng vào việc gì và bạn có những quyền gì với dữ liệu của mình.</p>
+
+        <h2>1. Dữ liệu chúng tôi thu thập</h2>
+        <ul>
+          <li><b>Thông tin tài khoản:</b> email, họ tên, mật khẩu (được mã hoá một chiều, chúng tôi không đọc được), hoặc thông tin cơ bản từ Google nếu bạn đăng nhập bằng Google.</li>
+          <li><b>Hồ sơ dinh dưỡng:</b> ngày sinh, giới tính, chiều cao, cân nặng, mức vận động và mục tiêu bạn nhập để tính lượng calo mỗi ngày.</li>
+          <li><b>Nhật ký ăn uống:</b> ảnh món ăn bạn chụp hoặc tải lên, kết quả phân tích, các bữa ăn và cân nặng bạn ghi.</li>
+          <li><b>Trò chuyện với AI Coach:</b> câu hỏi bạn gửi và câu trả lời.</li>
+          <li><b>Thanh toán:</b> mã đơn, số tiền, thời gian và thông tin giao dịch chuyển khoản do ngân hàng gửi về (tên người chuyển, nội dung chuyển khoản). Chúng tôi không thu thập hay lưu số thẻ.</li>
+          <li><b>Đánh giá:</b> số sao và nhận xét bạn gửi về ứng dụng.</li>
+        </ul>
+
+        <h2>2. Chúng tôi dùng dữ liệu để làm gì</h2>
+        <ul>
+          <li>Phân tích ảnh món ăn, tính calo, đạm, béo, bột và gợi ý món phù hợp với mục tiêu của bạn.</li>
+          <li>Hiển thị nhật ký, thống kê và tiến độ của chính bạn.</li>
+          <li>Xác nhận thanh toán và kích hoạt gói Pro.</li>
+          <li>Hỗ trợ khi bạn liên hệ, phát hiện gian lận và giữ an toàn cho tài khoản.</li>
+          <li>Cải thiện chất lượng ứng dụng dựa trên số liệu tổng hợp, không nhận diện cá nhân.</li>
+        </ul>
+        <p>Chúng tôi <b>không bán</b> dữ liệu của bạn và không dùng dữ liệu cho quảng cáo.</p>
+
+        <h2>3. Đối tác hỗ trợ vận hành</h2>
+        <p>Để cung cấp dịch vụ, Snaf làm việc với một số đối tác uy tín. Họ chỉ được xử lý dữ liệu đúng phạm vi cần thiết cho từng việc:</p>
+        <ul>
+          <li><b>Đối tác trí tuệ nhân tạo:</b> phân tích ảnh món ăn và tạo câu trả lời cho AI Coach.</li>
+          <li><b>Dịch vụ lưu trữ và hạ tầng:</b> lưu ảnh món ăn, dữ liệu tài khoản và vận hành webapp.</li>
+          <li><b>Đối tác thanh toán:</b> xác nhận giao dịch chuyển khoản từ ngân hàng để kích hoạt gói Pro.</li>
+          <li><b>Đăng nhập bằng Google:</b> chỉ khi bạn chọn cách đăng nhập này.</li>
+        </ul>
+
+        <h2>4. Lưu trữ và bảo mật</h2>
+        <p>Dữ liệu được lưu trên hệ thống có kiểm soát truy cập và truyền qua kết nối mã hoá. Mật khẩu được mã hoá, phiên đăng nhập có thời hạn và tự hết hiệu lực. Chúng tôi giữ dữ liệu trong thời gian tài khoản còn hoạt động; hết gói Pro dữ liệu vẫn được giữ nguyên.</p>
+
+        <h2>5. Quyền của bạn</h2>
+        <ul>
+          <li>Xem và sửa thông tin hồ sơ ngay trong ứng dụng.</li>
+          <li>Xoá lịch sử trò chuyện với AI Coach trong ứng dụng.</li>
+          <li>Yêu cầu bản sao dữ liệu hoặc <b>xoá tài khoản cùng toàn bộ dữ liệu</b> bằng cách gửi email cho chúng tôi từ địa chỉ email đã đăng ký. Yêu cầu được xử lý trong vòng 30 ngày.</li>
+        </ul>
+
+        <h2>6. Trẻ em</h2>
+        <p>Snaf dành cho người từ 16 tuổi trở lên. Nếu bạn biết một trẻ em đã tạo tài khoản, hãy liên hệ để chúng tôi xoá.</p>
+
+        <h2>7. Thay đổi chính sách</h2>
+        <p>Khi chính sách thay đổi đáng kể, chúng tôi sẽ thông báo trong ứng dụng và cập nhật ngày ở đầu trang này.</p>
+
+        <h2>8. Liên hệ</h2>
+        <!-- TODO: thay bằng email hỗ trợ thật -->
+        <p>Mọi câu hỏi về dữ liệu cá nhân, gửi email tới <a href="mailto:hotro@snaf.app">hotro@snaf.app</a>.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__bottom">
+      <span>© 2026 Snaf.</span>
+      <span><a href="privacy.html">Chính sách bảo mật</a> · <a href="terms.html">Điều khoản sử dụng</a></span>
+    </div>
+  </footer>
+  <script src="theme.js" defer></script>
+</body>
+</html>
