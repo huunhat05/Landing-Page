@@ -96,9 +96,10 @@
   }
 
   // ── Chu kỳ giá Pro ───────────────────────────────
+  // Gói năm hiện giá quy ra mỗi tháng cho dễ so, kèm tổng tiền và số tiền tiết kiệm (559.000 vs 12 × 69.000).
   const PRICES = {
-    month: { price: '69.000đ', sub: 'mỗi tháng' },
-    year: { price: '559.000đ', sub: 'mỗi năm · chỉ khoảng 46.600đ/tháng' },
+    month: { price: '69.000đ', sub: 'Thanh toán từng tháng', ribbon: 'Phổ biến nhất', saving: false },
+    year: { price: '46.600đ', sub: 'Trả 559.000đ một lần cho 12 tháng', ribbon: 'Tiết kiệm nhất', saving: true },
   };
   const cycleBtns = [...document.querySelectorAll('.cycle button')];
   cycleBtns.forEach((btn) => btn.addEventListener('click', () => {
@@ -106,6 +107,8 @@
     const p = PRICES[btn.dataset.cycle];
     $('price').textContent = p.price;
     $('price-sub').textContent = p.sub;
+    $('ribbon').textContent = p.ribbon;
+    $('saving').hidden = !p.saving;
   }));
 
   // ── Thanh CTA đáy (mobile): hiện khi nút ở hero đã cuộn qua ──
@@ -128,7 +131,7 @@
 
   // ── Hiện dần khi cuộn ────────────────────────────
   if (!reduceMotion && 'IntersectionObserver' in window) {
-    const items = document.querySelectorAll('.section h2, .steps > li, .bento > .card, .plans > .card, .faq details');
+    const items = document.querySelectorAll('.section h2, .values > li, .versus > .card, .steps > li, .bento > .card, .dishes, .plans > .card, .faq details, .contact');
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
