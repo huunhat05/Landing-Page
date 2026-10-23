@@ -138,3 +138,19 @@
     items.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
   }
 })();
+
+// ── Giữ nguồn quảng cáo khi sang webapp ─────────────
+// Link chiến dịch (/api/v1/l/...) đưa người dùng tới đây kèm utm_* + sc (mã lượt click).
+// Chuyển tiếp nguyên các tham số đó sang mọi nút "Dùng webapp" để webapp gắn đúng
+// nguồn khi họ đăng ký.
+(() => {
+  const KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sc'];
+  const params = new URLSearchParams(location.search);
+  const carry = KEYS.filter((k) => params.get(k));
+  if (!carry.length) return;
+  document.querySelectorAll('a[href^="https://snaf-webapp.pages.dev"]').forEach((a) => {
+    const url = new URL(a.href);
+    carry.forEach((k) => url.searchParams.set(k, params.get(k).slice(0, 100)));
+    a.href = url.toString();
+  });
+})();
