@@ -161,6 +161,12 @@ button { font: inherit; color: inherit; }
   --clay-pressed: var(--inset);
   box-shadow: var(--raise);
 }
+/* Nút tải APK: icon mũi tên xuống, không trượt ngang khi hover */
+.btn--apk:hover svg { transform: translateY(2px); }
+/* Nút viền trắng trên nền tím (CTA cuối) */
+.btn--outline { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, .7); box-shadow: none; }
+.btn--outline:hover { background: rgba(255, 255, 255, .12); }
+.final__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
 .btn--light { --clay-hi: var(--white-hi); --clay-bg: var(--white-bg); --clay-rgb: var(--white-rgb); --clay-shade: var(--white-shade); --clay-light: var(--pastel-light); --clay-edge: 0; --clay-rgb: 40, 10, 90; color: var(--grape); }
 
 /* ── Header ──────────────────────────────────────── */
